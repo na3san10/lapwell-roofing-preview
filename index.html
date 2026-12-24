@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try { history.scrollRestoration = 'manual' } catch {}</script><!-- the page opens at its beginning, not where someone once stopped between two scenes -->
+<title>Lapwell Roofing</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Standing seam metal roofs, built in the right order. Scroll to see all eight layers of one.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lapwell Roofing">
+<meta property="og:description" content="A metal roof that opens into its eight layers while you scroll. A website concept.">
+<meta property="og:url" content="https://na3san10.github.io/lapwell-roofing-preview/">
+<meta property="og:image" content="https://na3san10.github.io/lapwell-roofing-preview/link-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#5b7da8">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Special+Gothic+Condensed+One&family=Special+Gothic:wght@400..700&display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Gothic+Condensed+One&family=Special+Gothic:wght@400..700&display=swap"></noscript>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#services">Skip the roof story</a>
+
+<!-- the stage: a still picture first, the live house over it once it is ready -->
+<div id="stage" aria-hidden="true">
+  <picture id="poster">
+    <source media="(max-aspect-ratio: 11/20)" srcset="assets/still/tall-0.webp">
+    <source media="(max-aspect-ratio: 19/20)" srcset="assets/still/mid-0.webp">
+    <source media="(max-aspect-ratio: 8/5)" srcset="assets/still/p13-0.webp">
+    <source media="(min-aspect-ratio: 39/20)" srcset="assets/still/p21-0.webp">
+    <img src="assets/still/wide-0.webp" alt="" fetchpriority="high">
+  </picture>
+  <canvas id="house"></canvas>
+  <div id="veil"></div>
+  <svg id="lines"></svg>
+</div>
+<span id="tag" hidden></span>
+
+<header>
+  <a class="logo" href="#top"><svg viewBox="0 0 34 24" aria-hidden="true"><path d="M2 21 15 4l4 5M15 21 24 9l8 12" /></svg>Lapwell<span> Roofing</span></a>
+  <nav><a href="#roof">The roof</a><a href="#services">Services</a><a class="tel" href="tel:+19055550142">905-555-0142</a><a class="button" href="#contact">Book a roof check</a></nav>
+</header>
+
+<main id="top">
+<div id="story">
+  <section class="step open" data-step="house">
+    <div><h1>Metal roofs, from the deck&nbsp;up.</h1><p>Standing seam roofs for homes in Hamilton and Halton. Scroll, and we will take this one apart.</p></div>
+  </section>
+
+  <section class="step" data-step="head" id="roof">
+    <div><h2>Protection is built layer by layer.</h2><p>Every detail matters. From the underlying structure to the final material, a roofing system is only as strong as the craftsmanship behind it.</p></div>
+  </section>
+
+  <section class="step" data-step="apart">
+    <div><h3>Eight layers, one roof</h3>
+      <ul id="index"><li><button data-go="vents">Ventilation</button></li><li><button data-go="panels">Metal panels</button></li><li><button data-go="flashing">Flashing</button></li><li><button data-go="underlayment">Underlayment</button></li><li><button data-go="membrane">Waterproofing membrane</button></li><li><button data-go="structure">Trusses and decking</button></li><li><button data-go="insulation">Insulation</button></li><li><button data-go="gutters">Gutters</button></li></ul></div>
+  </section>
+
+  <section class="step layer" data-step="insulation"><div><h3>Insulation</h3><p>Keeps the heat in your rooms and out of the attic, so snow on the roof does not melt from below.</p></div></section>
+  <section class="step layer" data-step="structure"><div><h3>Trusses and decking</h3><p>The trusses carry the load to the walls. The plywood gives every layer above it a flat, solid base.</p></div></section>
+  <section class="step layer" data-step="membrane"><div><h3>Waterproofing membrane</h3><p>Sticks to the deck where water can back up: along the eaves, up the gable edges and around the chimney.</p></div></section>
+  <section class="step layer" data-step="underlayment"><div><h3>Underlayment</h3><p>A second roof under the roof. Each course laps over the one below, so water always runs onto the next sheet.</p></div></section>
+  <section class="step layer" data-step="flashing"><div><h3>Flashing</h3><p>Bent metal for every edge and opening. The eave piece goes on before the panels, so they can hook over it.</p></div></section>
+  <section class="step layer" data-step="panels"><div><h3>Metal panels</h3><p>One length of steel from ridge to eave. The seams stand 38&nbsp;mm above the water.</p></div></section>
+  <section class="step layer" data-step="vents"><div><h3>Ventilation</h3><p>Air enters under the eaves and leaves below the ridge cap. It keeps the deck dry all year and cold in winter.</p></div></section>
+  <section class="step layer" data-step="gutters"><div><h3>Gutters</h3><p>Catch the water at the edge and take it down and away from the walls.</p></div></section>
+
+  <section class="step close" data-step="chimney"><div><h3>Around the chimney</h3><p>Front piece first, then the sides, then the back. Every piece drains onto the one below it.</p></div></section>
+  <section class="step close" data-step="seam"><div><h3>Under the seam</h3><p>Small clips hold each panel down and disappear inside the seam. The metal can slide as it warms and cools.</p></div></section>
+  <section class="step close" data-step="eave"><div><h3>At the eave</h3><p>The layers meet in a hand’s width. The drip edge hangs over the gutter, so no water runs behind it.</p></div></section>
+
+  <section class="step" data-step="close">
+    <div><h3>Now you know what is under it.</h3><p>Closed again, in the order it was built.</p><p><button class="button" data-explore>Explore it yourself</button></p></div>
+  </section>
+</div>
+
+<section id="services">
+  <h2>What we do</h2>
+  <div class="pans">
+    <article><h3>New metal roofs</h3><p>Standing seam steel for new houses and additions, with every layer you have just seen.</p></article>
+    <article><h3>Roof replacement</h3><p>We take the old roof down to the deck, repair the wood and build it up again.</p></article>
+    <article><h3>Leaks and repairs</h3><p>We find where the water gets in before we fix anything. It is often not where it drips.</p></article>
+    <article><h3>Roof checks</h3><p>We look at the flashing, seams, vents and attic, and show you photos of what we find.</p></article>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="ask">
+    <h2>Ask for a roof check</h2>
+    <p>Tell us what is going on. If you would rather talk, call <a href="tel:+19055550142">905-555-0142</a>.</p>
+  </div>
+  <form id="form" novalidate>
+    <fieldset><legend>What is it about?</legend>
+      <label><input type="radio" name="topic" id="t1" value="A leak"> A leak</label><label><input type="radio" name="topic" id="t2" value="An old roof"> An old roof</label><label><input type="radio" name="topic" id="t3" value="A new build"> A new build</label><label><input type="radio" name="topic" id="t4" value="Not sure yet" checked> Not sure yet</label>
+    </fieldset>
+    <label class="field" for="name">Your name<input id="name" name="name" autocomplete="name"><span class="error" id="name-e"></span></label>
+    <label class="field" for="reach">Phone or email<input id="reach" name="reach" autocomplete="tel"><span class="error" id="reach-e"></span></label>
+    <label class="field" for="town">Town<input id="town" name="town" autocomplete="address-level2"><span class="error" id="town-e"></span></label>
+    <label class="field wide" for="note">Anything we should know? <small>Optional</small><textarea id="note" name="note" rows="3"></textarea></label>
+    <button class="button" type="submit">Prepare my request</button>
+  </form>
+  <div id="ready" tabindex="-1" hidden><h3>Your request is ready</h3><pre id="text"></pre><p>This page does not send it by itself yet. Email or read it to us:</p><p class="row"><a class="button" id="mail" href="mailto:hello@lapwell.example">Open in email</a><button class="button plain" id="copy">Copy the text</button><button class="button plain" id="again">Change it</button></p></div>
+</section>
+</main>
+
+<footer><p>Lapwell Roofing, Hamilton, Ontario</p><p>A website concept. Lapwell is not a real company.</p></footer>
+
+<nav id="rail" aria-label="Roof layers"></nav>
+<button id="enter" class="button" data-explore hidden>Explore in 3D</button>
+
+<!-- Explore: the same house, with the visitor in control -->
+<section id="explore" tabindex="-1" role="dialog" aria-modal="true" aria-label="Explore the roof" hidden>
+  <div id="pad" tabindex="0" role="application" aria-label="3D house. Arrow keys turn it, plus and minus zoom, 0 resets, Escape closes."></div>
+  <button id="leave" class="button plain">Close</button>
+  <div id="tools">
+    <div class="switch" role="group" aria-label="Roof view"><button id="shut" aria-pressed="false">Assembled</button><button id="apart" aria-pressed="true">Exploded</button></div>
+    <div class="zoom"><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="reset">Reset</button></div>
+  </div>
+  <div id="panel">
+    <h2>Pick a layer</h2>
+    <div id="list">
+      <div data-layer="insulation"><button aria-expanded="false">Insulation</button><p>Two courses of mineral wool, the second laid across the first so no joint runs straight through. When heat leaks into an attic, snow melts, runs down and freezes again at the cold eave. That is how ice dams start.</p></div>
+      <div data-layer="structure"><button aria-expanded="false">Trusses and decking</button><p>Plywood sheets are laid in staggered rows with a small gap at each joint, because wood swells. The deck has to be dry and flat: thin metal shows every bump below it.</p></div>
+      <div data-layer="membrane"><button aria-expanded="false">Waterproofing membrane</button><p>A sheet that glues itself to the deck and closes around the fasteners driven through it. At the eaves it runs up past the inside face of the wall, because ice can push water uphill under a roof.</p></div>
+      <div data-layer="underlayment"><button aria-expanded="false">Underlayment</button><p>Rolled out from the eave upwards, each course lapped over the last. It keeps the house dry while the metal goes on, and catches what little gets past it later. Under metal it must stand high heat.</p></div>
+      <div data-layer="flashing"><button aria-expanded="false">Flashing</button><p>Folded pieces for the eaves, gables and chimney, lapped at least 75 mm where they meet. Around a chimney the order is front, sides, back, with a small ridge behind it that splits the water.</p></div>
+      <div data-layer="panels"><button aria-expanded="false">Metal panels</button><p>Painted steel, about 400 mm between seams. Each panel folds over its neighbour. Hidden clips along every seam hold it to the deck, so the weather never reaches them or their screws.</p></div>
+      <div data-layer="vents"><button aria-expanded="false">Ventilation</button><p>A perforated strip under the eaves lets air in. It rises along the deck and leaves through a perforated strip below the ridge cap. Moisture from the house goes with it.</p></div>
+      <div data-layer="gutters"><button aria-expanded="false">Gutters</button><p>Hung just below the drip edge on hidden brackets, with a downpipe at each corner. Their job is to keep roof water off the walls and out of the ground beside the foundation.</p></div>
+    </div>
+  </div>
+</section>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
