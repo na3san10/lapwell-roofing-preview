@@ -57,7 +57,7 @@ async function start() {
     const probe = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true }); if (!probe) return giveUp('no graphics support'); probe.getExtension('WEBGL_lose_context')?.loseContext(); if (navigator.connection?.saveData) return giveUp('data saver is on');
     let part; for (let i = 0; !part; i++) try { part = await import('./scene.js' + (i ? '?' + i : '')); } catch (e) { if (i > 3) throw e; await new Promise(ok => setTimeout(ok, 500 * 2 ** i)); }          // a busy server gets more chances
     const { Stage } = part, s = new Stage(canvas, { small, reduce, base: 'assets/' }); s.onLost = () => giveUp('graphics were lost'); await s.load(p => bar.style.setProperty('--p', p.toFixed(3)));
-    s.ask = ask; s.warm(story(paced(seen), view())); stage = s; live = true; window.stage = s; s.after.push(lines); s.start(); show(true); words(); requestAnimationFrame(() => requestAnimationFrame(() => { root.classList.add('live'); setTimeout(() => $$('.shot').forEach(o => o.remove()), 1000); bar.remove(); $('#enter').textContent = 'Explore in 3D'; }));
+    s.ask = ask; s.warm(story(paced(seen), view())); stage = s; live = true; window.stage = s; s.after.push(lines); s.start(); if (s.w !== canvas.clientWidth || s.h !== canvas.clientHeight) s.size(); show(true); words(); requestAnimationFrame(() => requestAnimationFrame(() => { root.classList.add('live'); setTimeout(() => $$('.shot').forEach(o => o.remove()), 1000); bar.remove(); $('#enter').textContent = 'Explore in 3D'; }));
   } catch (e) { console.warn(e); giveUp('it could not be loaded'); }
 }
 
@@ -138,6 +138,10 @@ function refit() { const at = k, i = Math.floor(at); measure(); if (Math.abs(whe
 /* a phone's address bar slides in and out while scrolling: that is not a new window */
 const touch = matchMedia('(pointer: coarse)').matches, fits = () => root.clientWidth === rw && Math.abs(innerHeight - H) < (touch ? 120 : 1); let rw = 0; new ResizeObserver(() => { if (fits()) return; rw = root.clientWidth; refit(); }).observe(root); addEventListener('resize', () => { if (!fits()) { rw = root.clientWidth; refit(); } }); document.fonts?.ready.then(() => { measure(); update(true); });
 addEventListener('pageshow', e => { if (!e.persisted) return; const n = Math.round(k); if (n < LAST && Math.abs(k - n) > .01) scrollTo({ top: stops[n], behavior: 'instant' }); update(true); if (stage) stage.snap = true; });          // back button: the nearest finished view, not something in between
+/* the house always has the shape of the place it is shown in, whatever changed it and whenever: a new window size, a turned phone, a side panel, even while it was still loading.
+   Only when a phone's address bar takes a little height away, the picture keeps its size and is cropped at the bottom, so nothing jumps while scrolling. */
+function shape() { if (!stage) return; const w = canvas.clientWidth, h = canvas.clientHeight, bar = touch && w === stage.w && h < stage.h && stage.h - h < 160; if (!w || !h || bar || (w === stage.w && h === stage.h)) return; if (!explore.on) show('size'); stage.size(); }
+new ResizeObserver(shape).observe(canvas);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && live) { stage.snap = true; ask(); } });
 document.addEventListener('focusin', e => { const i = steps.indexOf(e.target.closest('.step')); if (i > 0 && Math.round(k) !== i && e.target.matches(':focus-visible')) scrollTo({ top: stops[i], behavior: 'instant' }); });          // keyboard: the step you tab into comes into view
 if (!location.hash) scrollTo({ top: 0, behavior: 'instant' }); measure(); $('#enter').hidden = false; update(true);
